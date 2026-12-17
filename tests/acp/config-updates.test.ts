@@ -139,8 +139,6 @@ test("overlapping confirmations are serialized through their native acknowledgem
   }));
 
   await firstStarted.promise;
-  await Promise.resolve();
-  expect(secondStarted.promise).toBeDefined();
   let started = false;
   void secondStarted.promise.then(() => { started = true; });
   await Promise.resolve();
