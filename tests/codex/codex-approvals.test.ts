@@ -91,6 +91,15 @@ test("host approval preserves the requested Codex permission grant", async () =>
   await opened.session.dispose();
 });
 
+test("Codex rejects an abstract option without closing the pending native request", async () => {
+  const opened = await open("host");
+  ask(opened.child, { id: 14, method: "item/commandExecution/requestApproval", params: { itemId: "exec" } });
+  await expect(opened.session.answerApproval?.("14", { kind: "option", optionId: "accept" })).resolves.toMatchObject({ kind: "rejected", code: "unsupported" });
+  expect(opened.replies).toEqual([]);
+  await expect(opened.session.answerApproval?.("14", { kind: "allow_once" })).resolves.toMatchObject({ kind: "answered" });
+  await opened.session.dispose();
+});
+
 test("decline mode keeps the request non-bypass and answers without exposing host control", async () => {
   const opened = await open("decline");
   const start = opened.requests.find((request) => request.method === "thread/start");
