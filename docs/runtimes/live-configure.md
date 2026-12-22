@@ -23,6 +23,11 @@ see [configure](../spec/configure.md),
 [kimi](kimi.md#models-instructions-and-context), and
 [pi](pi.md)).
 
+The Antigravity row has a dedicated fake-ACP regression and a real
+`antigravity-aimock` vendor trial because the shared effort probe does not start
+an agy process. See the [Antigravity unit](../../tests/acp/acp-antigravity-configure.test.ts)
+and [vendor trial](../../sea-trial/vendor/antigravity-configure.vendor.test.ts).
+
 **The question.** Which native surface changes the model and/or reasoning
 effort of a *running* session between turns without restarting the runtime
 process, and how does that meet each adapter's queue? Where `Session.configure`
@@ -31,8 +36,8 @@ ACP fallback, Grok ACP, Antigravity ACP, and Pi SDK/RPC), a host can change eith
 other surveyed runtimes, OAR applies both at open only
 (`SessionOptions.model` / `effort`, read back against the runtime's own report),
 so a host switching mid-conversation disposes the Session at a turn boundary
-and resumes the native id with new options. Claude stream-json, Kimi KAP and
-Kimi ACP and Antigravity ACP keep the process alive and wait for the runtime's read-back before
+and resumes the native id with new options. Claude stream-json, Kimi KAP, Kimi
+ACP and Antigravity ACP keep the process alive and wait for the runtime's read-back before
 draining held input. Restarting remains the recovery path for unsupported transports,
 and it causes a new handshake where Claude re-runs its SessionStart hooks and
 every runtime starts its MCP servers again.
